@@ -186,7 +186,7 @@ body.theme-hunter header :focus-visible,body.theme-hunter footer :focus-visible{
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .w>span{display:inline-block}
 .hero h1 em{font-style:italic;color:var(--tan)}
-.hero .lead{color:rgba(250,238,229,.78);font-size:clamp(14.5px,1.1vw,16.5px);max-width:36em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .lead{color:rgba(250,238,229,.78);font-size:clamp(14.5px,1.1vw,16.5px);max-width:36em;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 .hero .lead strong{color:var(--on-dark);font-weight:600}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
 .hero .btn{background:var(--bg);color:var(--primary);border-color:var(--bg)}
@@ -811,7 +811,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
         <button class="link" data-go="divisions">View Full Division Details &rarr;</button>
       </div>
       <div class="cards3" id="pillars" hidden></div>
-      <div class="reveal" id="companies" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px"><div class="card lift"><span class="badge tan">Import &amp; Trade</span><h3>Kazi Trustlink</h3><p>Import, trading and distribution of animal feed ingredients and feed additives from Germany, the USA, China and other markets, with a direct connection to Dr. Eckel Animal Nutrition GmbH.</p></div><div class="card lift"><span class="badge tan">Import &amp; Trade</span><h3>Kazi Additive Limited</h3><p>Import, trading and supply of feed additives and poultry feed ingredients for Bangladesh&rsquo;s poultry industry, including premixes, raw materials and PP woven bags.</p></div><div class="card lift"><span class="badge tan">Yarn Manufacturing</span><h3>Kazi Yarn Industry Limited</h3><p>Manufacturer of multifilament and monofilament yarn for the textile industry, PP woven bag makers, agro-feed packaging and other industrial sectors.</p></div><div class="card lift"><span class="badge tan">FMCG Manufacturing</span><h3>Kazi Consumer Product Ltd</h3><p>Manufacturing and marketing of everyday consumer products, served through distribution channels across Bangladesh.</p></div></div>
+      <style>.clampx:not(.open){display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}section[aria-labelledby="pillars-h"] .shead{margin-bottom:5px}section[aria-labelledby="partners-hp"]{margin-top:2px;margin-bottom:2px}section[aria-label="Company profile download"]{margin-top:2px;margin-bottom:2px}.rmbtn{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}</style><div class="reveal" id="companies" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px"><div class="card lift"><span class="badge tan">Import &amp; Trade</span><h3>Kazi Trust Link</h3><p class="clampx">Kazi Trust Link is engaged in the import, trading and distribution of animal feed ingredients, feed additives and other products sourced from Germany, the United States, China and other international markets. The company maintains a direct business connection with Dr. Eckel Animal Nutrition GmbH, Germany, and is involved in bringing Dr. Eckel products to the Bangladesh market, alongside products from other global suppliers.</p><button type="button" class="rmbtn" onclick="var p=this.previousElementSibling;p.classList.toggle('open');this.textContent=p.classList.contains('open')?'Read less':'Read more'">Read more</button></div><div class="card lift"><span class="badge tan">Import &amp; Trade</span><h3>Kazi Additive Limited</h3><p class="clampx" style="-webkit-line-clamp:4">Kazi Additive Limited specializes in the import, trading and supply of feed additives and poultry feed ingredients for Bangladesh’s poultry industry. The company supports feed manufacturers and related businesses with a range of nutrition and feed-related products.</p><button type="button" class="rmbtn" onclick="var p=this.previousElementSibling;p.classList.toggle('open');this.textContent=p.classList.contains('open')?'Read less':'Read more'">Read more</button><p><strong>Product Portfolio:</strong></p><ul style="margin:6px 0 0 18px;padding:0;list-style:disc"><li>Feed Additives</li><li>Feed Premixes</li><li>Raw Materials (RM)</li><li>Poultry Feed Ingredients</li><li>PP Woven Bags and Packaging Materials</li></ul></div><div class="card lift"><span class="badge tan">Yarn Manufacturing</span><h3>Kazi Yarn Industries Limited</h3><p class="clampx">Kazi Yarn Industries Limited is a manufacturing company specializing in multifilament and monofilament yarn. Its products are intended for a broad range of applications, including the textile industry, PP woven bag manufacturing, agro-feed packaging and other industrial sectors.</p><button type="button" class="rmbtn" onclick="var p=this.previousElementSibling;p.classList.toggle('open');this.textContent=p.classList.contains('open')?'Read less':'Read more'">Read more</button></div><div class="card lift"><span class="badge tan">FMCG Manufacturing</span><h3>Kazi Consumer Products Ltd.</h3><p class="clampx">Kazi Consumer Products Ltd. is engaged in the manufacturing and marketing of fast-moving consumer goods (FMCG). The company offers a diverse range of everyday consumer products and aims to serve customers and distribution channels throughout Bangladesh.</p><button type="button" class="rmbtn" onclick="var p=this.previousElementSibling;p.classList.toggle('open');this.textContent=p.classList.contains('open')?'Read less':'Read more'">Read more</button></div></div>
       <div class="reveal" style="margin-top:26px"><p style="font-weight:700;margin:0 0 10px">Our products</p><div style="display:flex;flex-wrap:wrap;gap:10px"><span class="badge navy">Feed Additives</span><span class="badge navy">Premix</span><span class="badge navy">Consumer Goods (FMCG)</span><span class="badge navy">Yarn</span><span class="badge navy">PP Woven Bag</span></div></div>
     </div>
   </section>
@@ -1958,7 +1958,7 @@ try{
     var t=(now-t0)/1000; cx.clearRect(0,0,W,H);
     if(fr++%30===0){var v=getComputedStyle(hero).getPropertyValue("--sc").trim(); if(v)sc=v}
     var rr=Math.max(.8,cell*.36), cur=-1,glow=0,u=0;
-    if(reduce){cur=BL[2%BL.length];glow=1}else{var n=Math.floor(t/PER);cur=BL[n%BL.length];u=(t%PER)/PER;glow=Math.pow(Math.sin(Math.PI*u),.8)*(.55+.45*Math.sin(u*Math.PI*6-1.2))}
+    if(reduce){cur=0;glow=1}else{var lg=Math.floor(t/3.6)%3; u=(t%3.6)/3.6; cur=[3,0,2][(lg+1)%3]; glow=Math.pow(Math.sin(Math.PI*u),.8)*(.55+.45*Math.sin(u*Math.PI*6-1.2))} /* the country that lights up is the one the plane is flying to (FEAT index: Germany 3, Bangladesh 0, China 2) */
     cx.fillStyle="#FAEEE5";
     for(var i=0;i<land.length;i++){var d=land[i],x=ox+d[0]*cell,y=oy+d[1]*cell;
       var wave=reduce?.5:.5+.5*Math.sin(t*1.4-d[0]*.09+d[1]*.12);
@@ -1968,17 +1968,27 @@ try{
       for(var a2=0;a2<cs.length;a2++){var dd=cs[a2]; cx.globalAlpha=.25+.75*Math.max(0,glow); cx.beginPath(); cx.arc(ox+dd[0]*cell,oy+dd[1]*cell,rr*(1+.55*glow),0,6.2832); cx.fill()}
       cx.shadowBlur=0; cx.globalAlpha=1}
     cx.globalAlpha=1;
-    var de=P(DE), bd=P(BD);
-    /* route Germany -> Dhaka */
-    var mx=(de[0]+bd[0])/2, my=Math.min(de[1],bd[1])-cell*9;
-    cx.strokeStyle=sc; cx.globalAlpha=.6; cx.lineWidth=1.3; cx.setLineDash([2,4]); cx.lineDashOffset=reduce?0:-t*14;
-    cx.beginPath(); cx.moveTo(de[0],de[1]); cx.quadraticCurveTo(mx,my,bd[0],bd[1]); cx.stroke(); cx.setLineDash([]); cx.globalAlpha=1;
-    var w=reduce?.6:(t%3.6)/3.6, a=(1-w)*(1-w), b=2*(1-w)*w, c=w*w;
-    cx.fillStyle="#fff"; cx.shadowColor=sc; cx.shadowBlur=10; cx.beginPath(); cx.arc(a*de[0]+b*mx+c*bd[0],a*de[1]+b*my+c*bd[1],2.8,0,6.2832); cx.fill(); cx.shadowBlur=0;
-    [de,bd].forEach(function(m,k){var ph=reduce?.4:((t*.7+k*.5)%1);
+    var NP=[P(DE),P(BD),P([(113.4-LON0)/STEP,(LAT0-18.3)/STEP])], de=NP[0], bd=NP[1], nl=NP.length;
+    var leg=reduce?0:Math.floor(t/3.6)%nl, w=reduce?.6:(t%3.6)/3.6;
+    /* routes between the countries: the plane flies one leg at a time, then moves on to the next country */
+    cx.strokeStyle=sc; cx.lineWidth=1.3; cx.setLineDash([2,4]);
+    for(var li=0;li<nl;li++){var A0=NP[li],B0=NP[(li+1)%nl],Mx0=(A0[0]+B0[0])/2,My0=Math.min(A0[1],B0[1])-cell*9;
+      cx.globalAlpha=li===leg?.6:.25; cx.lineDashOffset=reduce?0:-t*14;
+      cx.beginPath(); cx.moveTo(A0[0],A0[1]); cx.quadraticCurveTo(Mx0,My0,B0[0],B0[1]); cx.stroke()}
+    cx.setLineDash([]); cx.globalAlpha=1;
+    var A=NP[leg], B=NP[(leg+1)%nl], mx=(A[0]+B[0])/2, my=Math.min(A[1],B[1])-cell*9;
+    var a=(1-w)*(1-w), b=2*(1-w)*w, c=w*w;
+    /* airplane flying along the current leg, nose pointing in the direction of travel */
+    var px=a*A[0]+b*mx+c*B[0], py=a*A[1]+b*my+c*B[1];
+    var tx=2*(1-w)*(mx-A[0])+2*w*(B[0]-mx), ty=2*(1-w)*(my-A[1])+2*w*(B[1]-my), ang=Math.atan2(ty,tx);
+    cx.save(); cx.translate(px,py); cx.rotate(ang); cx.fillStyle="#fff"; cx.shadowColor=sc; cx.shadowBlur=10;
+    cx.beginPath(); cx.moveTo(8,0); cx.lineTo(1,-2.2); cx.lineTo(-1,-8); cx.lineTo(-3.5,-8); cx.lineTo(-2,-2); cx.lineTo(-6,-2); cx.lineTo(-8,-5); cx.lineTo(-9,-5); cx.lineTo(-8,0);
+    cx.lineTo(-9,5); cx.lineTo(-8,5); cx.lineTo(-6,2); cx.lineTo(-2,2); cx.lineTo(-3.5,8); cx.lineTo(-1,8); cx.lineTo(1,2.2); cx.closePath(); cx.fill(); cx.restore(); cx.shadowBlur=0;
+    NP.forEach(function(m,k){var ph=reduce?.4:((t*.7+k*.5)%1);
       cx.strokeStyle=sc; cx.globalAlpha=1-ph; cx.lineWidth=1.5; cx.beginPath(); cx.arc(m[0],m[1],4+ph*16,0,6.2832); cx.stroke(); cx.globalAlpha=1;
       cx.fillStyle=sc; cx.beginPath(); cx.arc(m[0],m[1],3.8,0,6.2832); cx.fill()});
     pill("Germany",de[0]+6,de[1]-8,"l"); pill("Dhaka, Bangladesh",bd[0]+6,bd[1]+22,"l");
+    pill("China",NP[2][0]+6,NP[2][1]-8,"l");
     /* name of the blinking country */
     if(cur>=0&&glow>.12){var f=FEAT[cur],fp=P([f[1],f[2]]); cx.globalAlpha=Math.min(1,glow*1.6); pill(f[0],fp[0],fp[1]-6,"c"); cx.globalAlpha=1}
     /* product: dots flowing in from Dhaka + ring around the photo */
