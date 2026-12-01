@@ -106,6 +106,35 @@ body.theme-hunter header :focus-visible,body.theme-hunter footer :focus-visible{
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--on-dark);transform:scaleX(0);transform-origin:left;transition:transform var(--t-ui) var(--ease)}
 .nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
 .nav a[aria-current="page"]{opacity:1}
+.navdd{position:relative;display:flex;align-items:center}
+.nav .subm{position:absolute;top:100%;left:-14px;min-width:210px;padding:6px 0;background:var(--primary);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:none;flex-direction:column;z-index:60}
+.navdd:hover .subm,.navdd:focus-within .subm{display:flex}
+.nav .subm a{display:block;padding:9px 18px;font-size:13.5px;white-space:nowrap;opacity:.92;border:0}
+.nav .subm a::after{display:none}
+.nav>*{animation:navIn .55s var(--ease) both}.nav>:nth-child(2){animation-delay:.06s}.nav>:nth-child(3){animation-delay:.12s}.nav>:nth-child(4){animation-delay:.18s}.nav>:nth-child(5){animation-delay:.24s}.nav>:nth-child(6){animation-delay:.3s}.nav>:nth-child(7){animation-delay:.36s}.nav>:nth-child(8){animation-delay:.42s}
+@keyframes navIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes subIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.navdd:hover .subm,.navdd:focus-within .subm{animation:subIn .28s var(--ease) both}
+.nav a{transition:opacity .2s,transform .25s var(--ease)}.nav a:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.nav>*,.navdd:hover .subm,.navdd:focus-within .subm{animation:none}.nav a:hover{transform:none}}
+.nav .caret{display:inline-block;margin-left:6px;font-size:10px;line-height:1;transition:transform var(--t-ui) var(--ease)}
+.navdd:hover .caret,.navdd:focus-within .caret{transform:rotate(180deg)}
+/* WOW menu: left-to-right colour fill, expanding sub menus, staggered items */
+.nav>a,.nav>.navdd>a{padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(250,238,229,.24),rgba(250,238,229,.24)) no-repeat left center/0% 100%;transition:background-size .5s var(--ease),opacity .25s,color .25s}
+.nav>a::after,.nav>.navdd>a::after{display:none}
+.nav>a:hover,.nav>.navdd>a:hover,.nav>a[aria-current="page"],.nav>.navdd>a[aria-current="page"]{background-size:100% 100%;opacity:1;transform:none}
+.nav .subm{overflow:hidden;border:1px solid rgba(250,238,229,.14)}
+.navdd:hover .subm,.navdd:focus-within .subm{animation:subExpand .42s var(--ease) both}
+@keyframes subExpand{from{clip-path:inset(0 0 100% 0 round 12px);opacity:0}to{clip-path:inset(0 0 0 0 round 12px);opacity:1}}
+@keyframes subItem{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.nav .subm a{background:linear-gradient(90deg,rgba(250,238,229,.3),rgba(250,238,229,.3)) no-repeat left center/0% 100%;transition:background-size .45s var(--ease),padding-left .3s var(--ease)}
+.nav .subm a:hover{background-size:100% 100%;padding-left:24px}
+.navdd:hover .subm a{animation:subItem .4s var(--ease) both}
+.navdd:hover .subm a:nth-child(2){animation-delay:.06s}.navdd:hover .subm a:nth-child(3){animation-delay:.12s}.navdd:hover .subm a:nth-child(4){animation-delay:.18s}.navdd:hover .subm a:nth-child(5){animation-delay:.24s}
+@media (max-width:1060px){.nav>a,.nav>.navdd>a{padding:15px 4px;border-radius:0}}
+@media (prefers-reduced-motion:reduce){.navdd:hover .subm,.navdd:focus-within .subm,.navdd:hover .subm a{animation:none}.nav>a,.nav>.navdd>a,.nav .subm a{transition:none}}
+.nav .subm a:hover{opacity:1}
+@media (max-width:1060px){.navdd{flex-direction:column;align-items:stretch}.nav .subm{position:static;display:flex;min-width:0;padding:0 0 6px 14px;background:none;box-shadow:none;border-radius:0}.nav .subm a{padding:12px 0;border-bottom:1px solid rgba(250,238,229,.14);font-size:15px;white-space:normal}.nav .subm a:last-child{border-bottom:0}}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid rgba(250,238,229,.3);border-radius:var(--r-btn);background:transparent;cursor:pointer;align-items:center;justify-content:center}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--on-dark);position:relative;transition:transform var(--t-ui) var(--ease)}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
@@ -740,9 +769,32 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
     <a class="brand" href="#home" aria-label="Kazi Additive Limited, home"><img src="assets/logo/logo-full-light.png" alt="Kazi Additive Limited" width="258" height="36"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home" data-v="home">Home</a>
-      <a href="#about" data-v="about">About Us</a>
-      <a href="#divisions" data-v="divisions">Business Divisions</a>
-      <a href="#plant" data-v="plant">Production Plant</a>
+      <div class="navdd">
+        <a href="#about" data-v="about" aria-haspopup="true">About Us<span class="caret" aria-hidden="true">&#9662;</span></a>
+        <div class="subm" role="menu" aria-label="About Us sections">
+          <a href="#about" role="menuitem" data-goto="about" data-target="ab-pillars">Business Pillars</a>
+          <a href="#about" role="menuitem" data-goto="about" data-target="mdPortrait">Managing Director</a>
+          <a href="#about" role="menuitem" data-goto="about" data-target="ab-team">Our Team</a>
+          <a href="#about" role="menuitem" data-goto="about" data-target="partners-hsoft">Business Partners</a>
+        </div>
+      </div>
+      <div class="navdd">
+        <a href="#divisions" data-v="divisions" aria-haspopup="true">Business Divisions<span class="caret" aria-hidden="true">&#9662;</span></a>
+        <div class="subm" role="menu" aria-label="Business divisions">
+          <a href="#divisions" role="menuitem" data-subg="feed">Feed &amp; PP Bags</a>
+          <a href="#divisions" role="menuitem" data-subg="yarn">Kazi Yarn</a>
+          <a href="#divisions" role="menuitem" data-subg="fmcg">Consumer FMCG</a>
+        </div>
+      </div>
+      <div class="navdd">
+        <a href="#plant" data-v="plant" aria-haspopup="true">Production Plant<span class="caret" aria-hidden="true">&#9662;</span></a>
+        <div class="subm" role="menu" aria-label="Production Plant sections">
+          <a href="#plant" role="menuitem" data-goto="plant" data-target="pl-campus">Campus</a>
+          <a href="#plant" role="menuitem" data-goto="plant" data-target="pl-tour">Plant Walk-through</a>
+          <a href="#plant" role="menuitem" data-goto="plant" data-target="pl-photos">Photo Wall</a>
+          <a href="#plant" role="menuitem" data-goto="plant" data-target="pl-visit">Plan a Visit</a>
+        </div>
+      </div>
       <a href="#leadership" data-v="leadership">Leadership &amp; Team</a>
       <a href="#gallery" data-v="gallery">Gallery</a>
       <a href="#insights" data-v="insights">Insights</a>
@@ -822,7 +874,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
       <button class="link" data-go="divisions">Browse Full Catalogue &rarr;</button>
     </div>
     <div class="rfilter" id="rfilter" role="group" aria-label="Filter showcase by division"></div>
-    <div class="ring" id="ring" aria-label="Rotating product showcase">
+    <div class="ring" id="ring" role="region" aria-label="Rotating product showcase">
     </div>
     <div class="rnav"><button type="button" id="rprev" aria-label="Previous product">&larr;</button><p id="rnow" aria-live="polite"></p><button type="button" id="rnext" aria-label="Next product">&rarr;</button></div>
   </section>
@@ -870,7 +922,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
 
   <section class="section" aria-labelledby="partners-hp"><div class="wrap">
     <div class="shead reveal"><div><span class="badge tan">Trusted Relationships</span><h2 id="partners-hp">Business Partners</h2><p class="sub">The companies we grow with across Bangladesh&rsquo;s agro-nutrition and food value chain.</p></div></div>
-    <div class="partners"><a class="pcard reveal" href="https://www.kazifarms.com/" target="_blank" rel="noopener noreferrer" aria-label="Kazi Farms website (opens in a new tab)"><div class="lg"><img src="assets/partners/kazi-farms.png" alt="Kazi Farms logo" loading="lazy"></div><b>Kazi Farms</b></a><a class="pcard reveal" href="https://bef.org.bd/bef_members/nourish/" target="_blank" rel="noopener noreferrer" aria-label="Nourish website (opens in a new tab)"><div class="lg"><img src="assets/partners/nourish.png" alt="Nourish logo" loading="lazy"></div><b>Nourish</b></a><a class="pcard reveal" href="https://leadiq.com/c/aci-limited/5a1d86502400002400609a88" target="_blank" rel="noopener noreferrer" aria-label="ACI website (opens in a new tab)"><div class="lg"><img src="assets/partners/aci.png" alt="ACI logo" loading="lazy"></div><b>ACI</b></a><a class="pcard reveal" href="https://www.sohu.com/a/444324572_210667" target="_blank" rel="noopener noreferrer" aria-label="New Hope Liuhe website (opens in a new tab)"><div class="lg"><img src="assets/partners/new-hope-liuhe.png" alt="New Hope Liuhe logo" loading="lazy"></div><b>New Hope Liuhe</b></a><a class="pcard reveal" href="https://www.mgi.org/" target="_blank" rel="noopener noreferrer" aria-label="MGI website (opens in a new tab)"><div class="lg"><img src="assets/partners/mgi.png" alt="MGI logo" loading="lazy"></div><b>MGI</b></a></div>
+    <div class="partners"><a class="pcard reveal" href="https://www.kazifarms.com/" target="_blank" rel="noopener noreferrer" aria-label="Kazi Farms website (opens in a new tab)"><div class="lg"><img src="assets/partners/kazi-farms.png" alt="Kazi Farms logo" loading="lazy"></div><b>Kazi Farms</b></a><a class="pcard reveal" href="https://bef.org.bd/bef_members/nourish/" target="_blank" rel="noopener noreferrer" aria-label="Nourish website (opens in a new tab)"><div class="lg"><img src="assets/partners/nourish.png" alt="Nourish logo" loading="lazy"></div><b>Nourish</b></a><a class="pcard reveal" href="https://www.aci-bd.com/" target="_blank" rel="noopener noreferrer" aria-label="ACI website (opens in a new tab)"><div class="lg"><img src="assets/partners/aci.png" alt="ACI logo" loading="lazy"></div><b>ACI</b></a><a class="pcard reveal" href="https://www.newhopeagri.com/" target="_blank" rel="noopener noreferrer" aria-label="New Hope Liuhe website (opens in a new tab)"><div class="lg"><img src="assets/partners/new-hope-liuhe.png" alt="New Hope Liuhe logo" loading="lazy"></div><b>New Hope Liuhe</b></a><a class="pcard reveal" href="https://www.mgi.org/" target="_blank" rel="noopener noreferrer" aria-label="MGI website (opens in a new tab)"><div class="lg"><img src="assets/partners/mgi.png" alt="MGI logo" loading="lazy"></div><b>MGI</b></a></div>
   </div></section>
 
   <section class="section fin" aria-labelledby="gp-hp"><div class="wrap duo">
@@ -909,7 +961,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
       <div class="card reveal"><span class="badge tan">Our Vision</span><h3>A premier, benchmark-setting group</h3><p>To be recognized as a premier, benchmark-setting conglomerate across Bangladesh&rsquo;s agro-industrial, textile, and FMCG sectors, driving sustainable growth, technological excellence, and nationwide well-being while upholding global standards of integrity and quality.</p></div>
     </div>
     
-    <div class="shead reveal" style="margin-top:48px"><div><span class="badge tan">Group Portfolio</span><h2 style="font-size:clamp(26px,2.8vw,36px)">Four Core Business Pillars</h2><p class="sub">Our integrated corporate architecture is anchored by four foundational business pillars.</p></div></div>
+    <div class="shead reveal" style="margin-top:48px"><div><span class="badge tan">Group Portfolio</span><h2 id="ab-pillars" style="font-size:clamp(26px,2.8vw,36px)">Four Core Business Pillars</h2><p class="sub">Our integrated corporate architecture is anchored by four foundational business pillars.</p></div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
       <div class="card lift reveal"><span class="badge">Pillar 01</span><h3>Animal Feed &amp; Additives — Kazi Additive Limited</h3><p>As the Exclusive Distributor of Germany&rsquo;s Dr. Eckel Animal Nutrition and a trusted partner to global suppliers, we import international-grade feed additives and veterinary medicines, ensuring due-time delivery of superior products to feed mills and farms nationwide.</p></div>
       <div class="card lift reveal"><span class="badge tan">Pillar 02</span><h3>Kazi Yarn Industry</h3><p>Dedicated to spinning and supplying high-grade multifilament yarn and industrial threads adhering to strict international tensile strength and durability benchmarks for weaving, knitting, and packaging applications.</p></div>
@@ -932,7 +984,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
     </div>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="shead reveal"><div><span class="badge tan">People Behind Our Excellence</span><h2>Kazi Additive Team Members</h2><p class="sub">Our dedicated corporate, technical, and manufacturing leadership team.</p></div></div>
+    <div class="shead reveal"><div><span class="badge tan">People Behind Our Excellence</span><h2 id="ab-team">Kazi Additive Team Members</h2><p class="sub">Our dedicated corporate, technical, and manufacturing leadership team.</p></div></div>
     <figure class="teamphoto reveal"><img src="assets/gallery/g07.jpg" alt="The Kazi Additive team at the Tangail plant" loading="lazy"><figcaption>The Kazi Additive team at our Tangail plant</figcaption></figure>
     <div class="team4" id="team4">
       <article class="card lift tm reveal"><div class="av" data-p="chairman">ME</div><h3>Maksuda Easmin</h3><div class="role">Chairman</div><span><span class="badge navy">Board of Directors</span></span><p style="margin-top:14px">Provides strategic oversight, corporate values, and long-term governance across Kazi Additive Limited &amp; group concerns.</p><div class="loc">Corporate HQ &bull; Dhaka</div></article>
@@ -944,7 +996,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
 
   <section class="section soft" aria-labelledby="partners-hsoft"><div class="wrap">
     <div class="shead reveal"><div><span class="badge tan">Trusted Relationships</span><h2 id="partners-hsoft">Business Partners</h2><p class="sub">The companies we grow with across Bangladesh&rsquo;s agro-nutrition and food value chain.</p></div></div>
-    <div class="partners"><a class="pcard reveal" href="https://www.kazifarms.com/" target="_blank" rel="noopener noreferrer" aria-label="Kazi Farms website (opens in a new tab)"><div class="lg"><img src="assets/partners/kazi-farms.png" alt="Kazi Farms logo" loading="lazy"></div><b>Kazi Farms</b></a><a class="pcard reveal" href="https://bef.org.bd/bef_members/nourish/" target="_blank" rel="noopener noreferrer" aria-label="Nourish website (opens in a new tab)"><div class="lg"><img src="assets/partners/nourish.png" alt="Nourish logo" loading="lazy"></div><b>Nourish</b></a><a class="pcard reveal" href="https://leadiq.com/c/aci-limited/5a1d86502400002400609a88" target="_blank" rel="noopener noreferrer" aria-label="ACI website (opens in a new tab)"><div class="lg"><img src="assets/partners/aci.png" alt="ACI logo" loading="lazy"></div><b>ACI</b></a><a class="pcard reveal" href="https://www.sohu.com/a/444324572_210667" target="_blank" rel="noopener noreferrer" aria-label="New Hope Liuhe website (opens in a new tab)"><div class="lg"><img src="assets/partners/new-hope-liuhe.png" alt="New Hope Liuhe logo" loading="lazy"></div><b>New Hope Liuhe</b></a><a class="pcard reveal" href="https://www.mgi.org/" target="_blank" rel="noopener noreferrer" aria-label="MGI website (opens in a new tab)"><div class="lg"><img src="assets/partners/mgi.png" alt="MGI logo" loading="lazy"></div><b>MGI</b></a></div>
+    <div class="partners"><a class="pcard reveal" href="https://www.kazifarms.com/" target="_blank" rel="noopener noreferrer" aria-label="Kazi Farms website (opens in a new tab)"><div class="lg"><img src="assets/partners/kazi-farms.png" alt="Kazi Farms logo" loading="lazy"></div><b>Kazi Farms</b></a><a class="pcard reveal" href="https://bef.org.bd/bef_members/nourish/" target="_blank" rel="noopener noreferrer" aria-label="Nourish website (opens in a new tab)"><div class="lg"><img src="assets/partners/nourish.png" alt="Nourish logo" loading="lazy"></div><b>Nourish</b></a><a class="pcard reveal" href="https://www.aci-bd.com/" target="_blank" rel="noopener noreferrer" aria-label="ACI website (opens in a new tab)"><div class="lg"><img src="assets/partners/aci.png" alt="ACI logo" loading="lazy"></div><b>ACI</b></a><a class="pcard reveal" href="https://www.newhopeagri.com/" target="_blank" rel="noopener noreferrer" aria-label="New Hope Liuhe website (opens in a new tab)"><div class="lg"><img src="assets/partners/new-hope-liuhe.png" alt="New Hope Liuhe logo" loading="lazy"></div><b>New Hope Liuhe</b></a><a class="pcard reveal" href="https://www.mgi.org/" target="_blank" rel="noopener noreferrer" aria-label="MGI website (opens in a new tab)"><div class="lg"><img src="assets/partners/mgi.png" alt="MGI logo" loading="lazy"></div><b>MGI</b></a></div>
   </div></section>
 
   <section class="section soft fin" aria-labelledby="gp-ha"><div class="wrap duo">
@@ -1035,7 +1087,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="shead reveal"><div><span class="badge">Campus at a glance</span><h2>Where the work happens</h2><p class="sub">Tap a numbered marker to see what each part of the plant is for.</p></div></div>
+    <div class="shead reveal"><div><span class="badge">Campus at a glance</span><h2 id="pl-campus">Where the work happens</h2><p class="sub">Tap a numbered marker to see what each part of the plant is for.</p></div></div>
     <div class="pl-map reveal">
       <div class="pl-stage" id="plStage"><img src="assets/plant/p01.jpg" alt="Overview of the plant with numbered markers" loading="lazy" width="1280" height="960"></div>
       <div class="pl-list" id="plList" role="list"></div>
@@ -1043,7 +1095,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
   </div></section>
 
   <section class="section pl-tourbg" id="plTour"><div class="wrap">
-    <div class="shead reveal"><div><span class="badge tan">Project view</span><h2>A walk through the plant</h2><p class="sub">Six stops, from the front gate to the upper-floor view over the campus.</p></div></div>
+    <div class="shead reveal"><div><span class="badge tan">Project view</span><h2 id="pl-tour">A walk through the plant</h2><p class="sub">Six stops, from the front gate to the upper-floor view over the campus.</p></div></div>
     <div class="pl-tour reveal">
       <div class="pl-view" id="plView" aria-live="polite"></div>
       <div class="pl-chaps" id="plChaps" role="tablist" aria-label="Plant tour stops"></div>
@@ -1060,13 +1112,13 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="shead reveal"><div><span class="badge tan">Photo wall</span><h2>Plant photographs</h2><p class="sub">Tap any photo to view it full size.</p></div></div>
+    <div class="shead reveal"><div><span class="badge tan">Photo wall</span><h2 id="pl-photos">Plant photographs</h2><p class="sub">Tap any photo to view it full size.</p></div></div>
     <div class="masonry" id="plGrid"></div>
   </div></section>
 
   <section class="section"><div class="wrap">
     <div class="pl-cta reveal">
-      <div><h2>Plan a visit to our Tangail plant</h2><p>Partners, dealers and buyers are welcome. Tell us when you would like to come and what you would like to see.</p></div>
+      <div><h2 id="pl-visit">Plan a visit to our Tangail plant</h2><p>Partners, dealers and buyers are welcome. Tell us when you would like to come and what you would like to see.</p></div>
       <div class="acts"><button type="button" class="btn light caps" data-enquire="Plant Visit Request">Request a plant visit</button><a class="btn ghost caps" href="#contact">Contact us</a></div>
     </div>
   </div></section>
@@ -1196,9 +1248,9 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
       <h3 id="dlgTitle">Request Corporate Quote</h3>
       <p id="dlgSub"></p>
       <form class="form" id="dlgForm" novalidate>
-        <div class="field"><label for="d-name">Contact Name</label><input id="d-name" required autocomplete="name"></div>
+        <div class="field"><label for="dlg-name">Contact Name</label><input id="dlg-name" required autocomplete="name"></div>
         <div class="field"><label for="d-contact">Phone or Email</label><input id="d-contact" required autocomplete="email"></div>
-        <div class="field"><label for="d-msg">Message / Order Volume</label><textarea id="d-msg" required></textarea></div>
+        <div class="field"><label for="dlg-msg">Message / Order Volume</label><textarea id="dlg-msg" required></textarea></div>
         <div class="sendrow">
           <a class="btn caps wa" id="dWa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Send on WhatsApp</a>
           <a class="btn caps out" id="dMail" href="mailto:"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.6 7l6.4 4.2L18.4 7H5.6z"/></svg>Send by Email</a>
@@ -1275,6 +1327,27 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
   }
   window.addEventListener("hashchange",function(){show(location.hash.replace("#",""))});
   function go(v){if(location.hash==="#"+v){current="";show(v)}else location.hash=v}
+
+  /* Sub menus that jump to a section on another page */
+  document.addEventListener("click",function(e){
+    var t=e.target.closest("[data-target]");
+    if(!t)return;
+    e.preventDefault();
+    document.querySelector("#nav").classList.remove("open");
+    go(t.dataset.goto);
+    setTimeout(function(){var el=document.getElementById(t.dataset.target);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},120);
+  });
+
+  /* Business Divisions sub-menu: parent link shows all; sub-items open that division */
+  document.addEventListener("click",function(e){
+    var sub=e.target.closest("[data-subg]"),parent=e.target.closest("#nav a[data-v='divisions']");
+    if(!sub&&!parent)return;
+    e.preventDefault();
+    var k=sub?sub.dataset.subg:"all";
+    document.querySelector("#nav").classList.remove("open");
+    go("divisions");
+    setTimeout(function(){var b=document.querySelector('#gpills [data-g="'+k+'"]');if(b)b.click()},60);
+  });
 
   /* ---------- menu ---------- */
   var menuBtn=$("#menuBtn"),nav=$("#nav");
@@ -1618,7 +1691,7 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
     $("#dlgSub").textContent=o.sub||"Complete the brief details below and our Dhaka commercial desk will respond with product specifications and pricing.";
     var img=$("#dlgImg"),wrap=$("#dlgImgWrap"),box=$("#dlgBox");
     if(o.img){wrap.style.display="";box.classList.remove("noimg");img.src=o.img.src;img.alt=o.img.alt;img.className=o.img.cover?"cover":""}else{wrap.style.display="none";box.classList.add("noimg")}
-    $("#dOut").classList.remove("show");$("#d-msg").value=o.prefill||"";dlg.dataset.subject=title;
+    $("#dOut").classList.remove("show");$("#dlg-msg").value=o.prefill||"";dlg.dataset.subject=title;
     dlg.dataset.img=o.img?new URL(o.img.src,location.href).href:""; if(typeof dlgLinks==="function")dlgLinks();
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
   }
@@ -1626,7 +1699,7 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   /* inquiry dialog: WhatsApp + Email buttons carry the form text and the product photo link */
   function dlgMsg(){var t=dlg.dataset.subject,im=dlg.dataset.img;
-    return "Inquiry: "+t+"\nName: "+$("#d-name").value.trim()+"\nContact: "+$("#d-contact").value.trim()+"\nMessage: "+$("#d-msg").value.trim()+(im?"\nProduct photo: "+im:"")+"\n(Sent from the Kazi Additive Limited website)"}
+    return "Inquiry: "+t+"\nName: "+$("#dlg-name").value.trim()+"\nContact: "+$("#d-contact").value.trim()+"\nMessage: "+$("#dlg-msg").value.trim()+(im?"\nProduct photo: "+im:"")+"\n(Sent from the Kazi Additive Limited website)"}
   function dlgLinks(){var m=dlgMsg(),t=dlg.dataset.subject||"Inquiry";
     $("#dWa").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
     $("#dMail").href="mailto:"+(CONFIG.email||"")+"?subject="+encodeURIComponent("Inquiry: "+t)+"&body="+encodeURIComponent(m)}
@@ -1939,7 +2012,7 @@ try{
 (function(){
   var cv=document.getElementById("hmap"); if(!cv||!cv.getContext) return;
   var cx=cv.getContext("2d"), hero=document.querySelector(".hero"), shot=document.querySelector(".hshot");
-  var reduce=false; /* hero map always animates: its blinking country is the feature (OS reduce-motion ignored here) */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; /* respect the visitor's reduce-motion setting */
   var GRID="...............................nn.nnnnnnnn.######################..........................g..................gg..................................|...........................nn.n.nnnnnnn.#######################.............###..................................gg...............................|....................n.nn.n..nn..n.............#################.................................ggg...........gggggggg..........gg................|...................nnnn...n..n.nn.n.nn.........###############...............................gg.........gggggggggggggggg..g......g................|.....e.............n..nnnnn....n..nnnnnnn........#############...............................g.....gggggggggggggggggggggggggg.gggggggg...........g|..eeeeeeeeeennnnnnnnnnnnn.......nn.nn..nnn.......###########..................#####ggg.......g..gg..g.ggggggggggggggggggggggggggggggggggggggg.gggg|..eeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnn....nnnnn....#######........#...........#######gg.gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg|....eeeeeeeennnnnnnnnnnnnnnnnnnnn..nn...nnnn.....#####.......###...........####.###gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg.|..eeeeeeeeeennnnnnnnnnnnnnnnnnnn......nnn.........###....................#####..###gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg...|...eeee......nennnnnnnnnnnnnnnn.......nnnn.n.............................#####...##gggggggggggggggggggggggggggggggggggggggggggggggg...g..gg.......|...............ennnnnnnnnnnnnnnnnn.....nnnnnn.......................jj....#.##..##ggggggggggggggggggggggggggggggggggggggggggggggg.......ggg.......|................nnnnnnnnnnnnnnnnnnnn..nnnnnnnnn....................#.jj...d..##g####gggggggggggggguugggggggggggggggggggggggggggg........gg........|..................nnnnnnnnnnnnnnnnnnn.nnnnnnnnnn...................#.jj..#ddd########ggggggggggguuuuuuuugggggggggggggggggcccggggggg.....g.........|..................nnnnnnnnnnnnnnnnnnnnnnnnn.n..n.......................ttddd############gguuuuuuuuuuuuuuuuug########gg#cccccggggg.g...............|...................eeeeeeeeeeeeeeeennnnnn.en....n.....................tttt#############gggguuuuuuuuuuuuuucccc############ccccccgg.................|...................eeeeeeeeeeeeeeeeennneeee.n.........................tttt##.######...gggg..uu##uuuuuuuucccccc#######ccccccccggg..................|...................eeeeeeeeeeeeeeeeeneeee..........................#####..t##..###......##g..u####uu####ccccccccc###ccccccccc....kk...............|...................eeeeeeeeeeeeeeeeeeeee...........................####...#..#.#..ppppppp##..#########ccccccccccccccccccc.c#.....k................|....................eeeeeeeeeeeeeeeeeee............................###......#...#.ppppppp##..#########cccccccccccccccccc...##....k................|.....................eeeeeeeeeeeeeeeeee.............................#######......#....#################cccccccccccccccccc...#.kkk.................|......................eeeeeeeeeeeeeeee.............................#########.........#################bbccccccccccccccccc....k....................|......................v.vvveeeeeeeeee..............................##############llll##ii#############bbccccccccccccccccc.........................|.......................vvvvvve......e.............................###############lllliiiiii.#########bbbb##c#bb#ccccccccc.........................|........................vvvvvv...................................################llll.iiiiii...#####bbbbbbbbbb##ccccccccc.........................|..........................vvvv..................................#################lllll.iiiii###.....bbbbbbbbab##ccccccc...........................|...........................vvv...vv...#.........................######################.iiiiiii#.....bbbbbbb..######...............................|............................vvv.vv....#.##......................#######################.iii###.......bbbbb....#qq##.c.............................|..............................v.v#..............................#######################..####........bbbb.....#.qqq#.....#........................|.................................###............................########################.##...........bb........qq##..............................|...................................#....##......................########rrrrr############..#..........bb..........##..............................|....................................##########...................#######rrrr################............#.......q.................................|.......................................########...................######rrr################.............#..............#..........................|.......................................######f##t..........................################....................o.#....#o..........................|......................................####f#ff#fff.........................###############......................o...o##o..........................|.....................................#####fffffffff........................#############.........................o..oooo......o...................|.....................................#####ffffffffffff.....................#############.........................oo..oo.oo.oo.oooo................|.....................................###ffffffffffffffff....................###########...........................o.............oo##.#............|......................................##ffffffffffffffff....................###########..............................oo.........oo#.#.............|......................................###ff#ffffffffffff....................############.............................................#............|.......................................######ffffffffff.....................############...#.................................hhh..h...............|.......................................#######fffffffff.....................############..##...............................hhhh...h...............|.........................................######fffffff......................##########...##...............................hhhhhhhhhh..............|..........................................#####fffffff......................#########....##.............................hhhhhhhhhhhhh.............|..........................................#ss###fffff........................######m##...##...........................hhhhhhhhhhhhhhh.............|.........................................#ssss##fff..........................#####mm#....#............................hhhhhhhhhhhhhhhh............|.........................................#sssss#fff..........................##mmmmm..................................hhhhhhhhhhhhhhhhh...........|.........................................#sssssfff............................mmmm#m...................................hhhhhhhhhhhhhhhh...........|.........................................#sssss#f.............................mmmmm....................................hhhhh..hhhhhhhh............|.........................................#ssss.#.......................................................................hh......hhhhhhh............|........................................#ssssss..................................................................................hhhh..........#..|........................................#ssss..................................................................................................##.|........................................#sss.......................................................................................hh.........#...|........................................#sss.................................................................................................##...|.......................................##ss..................................................................................................#....|.......................................##ss.......................................................................................................|........................................#s....#...................................................................................................|........................................##s.......................................................................................................|..................................................................................................................................................".split("|"), COLS=146, ROWS=58, LON0=-170, LAT0=82, STEP=2.4;
   var FEAT=[["Bangladesh",108,24],["India",103.6,24.2],["China",113.4,18.3],["Germany",74.4,12.3],["USA",29.3,17.3],["Brazil",48.2,38.1],["Russia",111.8,7.8],["Australia",126.2,44.3],["Saudi Arabia",88.7,23.6],["UK",69.2,11],["Japan",127.9,18],["Egypt",82.6,22.6],["South Africa",80.8,45.6],["Canada",29,8.1],["Indonesia",118.2,34],["Turkey",85,17.5],["Thailand",112.4,27],["Nigeria",73.6,29.8],["Argentina",43.1,48.3],["France",71.7,14.4],["Kazakhstan",98.1,13.6],["Mexico",26.7,23.3]];
   var land=[], byC=[]; FEAT.forEach(function(){byC.push([])});
