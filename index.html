@@ -758,6 +758,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
 @media (max-width:640px){.pl-hero{min-height:70vh}.pl-hero .wrap{padding-top:90px}.hs{width:32px;height:32px}.pl-view .cap{padding:60px 16px 16px}.pl-view .cap p{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.hs::before{animation:none}.pl-view img{transition:opacity .3s linear;transform:none}.pl-chap.run .bar{animation:none}}
 </style>
+<link rel="stylesheet" href="assets/css/site-editor.css">
 </head>
 <body>
 <canvas id="bgfx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
@@ -1267,6 +1268,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
     <div class="lbcap"><p id="lbCap"></p><div class="nav2"><button id="lbPrev" aria-label="Previous photo">&larr;</button><button id="lbNext" aria-label="Next photo">&rarr;</button></div></div></div>
 </dialog>
 
+<script src="assets/js/site-editor.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -1327,6 +1329,10 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
   }
   window.addEventListener("hashchange",function(){show(location.hash.replace("#",""))});
   function go(v){if(location.hash==="#"+v){current="";show(v)}else location.hash=v}
+  /* hooks for the site editor (custom pages) */
+  window.__addView=function(v){if(VIEWS.indexOf(v)<0)VIEWS.push(v)};
+  window.__removeView=function(v){var k=VIEWS.indexOf(v);if(k>7)VIEWS.splice(k,1)};
+  window.__showView=function(v){current="";show(v)};
 
   /* Sub menus that jump to a section on another page */
   document.addEventListener("click",function(e){
@@ -1741,7 +1747,7 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
     {word:"Yarn",name:"YARN",p:0.55,c:"#EF8A6F"},
     {word:"Consumer Goods",name:"CONSUMER GOODS",p:0.95,c:"#F2C66D"}
   ];
-  var DUR=6500;
+  var DUR=6500; window.__heroStages=STAGES;
   var heroEl=$(".hero"),stageEls=$$("#stages button[data-s]"), fills=$$("#stages i"), shots=$$(".hshot img"), hword=$("#hword"), hk=$("#hkword"), curStage=-1, playing=!reduce, autoT=null;
   function split(el,t){el.innerHTML=t.split("").map(function(ch){return "<span>"+(ch===" "?"&nbsp;":ch.replace("&","&amp;"))+"</span>"}).join("")}
   function fillTo(i){fills.forEach(function(f,k){f.style.transition="none";f.style.width=k<i?"100%":"0%";if(k===i){f.offsetWidth;f.style.transition=playing?"width "+DUR+"ms linear":"none";f.style.width="100%"}})}
@@ -1767,7 +1773,9 @@ CATALOG.push({div:"bags",brand:"Kazi Packaging",name:"PP Woven Sacks & BOPP Bags
       .add(function(){gsap.fromTo($$("span",hk),{yPercent:110,rotate:8,opacity:0},{yPercent:0,rotate:0,opacity:1,duration:.85,ease:"back.out(1.7)",stagger:.035})},"-=.35");
     gsap.fromTo("#hnum",{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:"expo.out"});
     gsap.fromTo(".hshot",{rotate:4+10*dir,y:40,scale:.9},{rotate:4,y:0,scale:1,duration:1.3,ease:"back.out(1.3)"});
-  }
+  }  window.__heroRefresh=function(){var c=curStage<0?0:curStage;curStage=-1;setStage(c)};
+  window.__heroGo=function(i){setStage(i)};
+
   window.__setStage=setStage;
   function schedule(){clearTimeout(autoT);if(playing)autoT=setTimeout(function(){setStage((curStage+1)%4);schedule()},DUR)}
   function setPlaying(on){playing=on;var b=$("#hplay");

@@ -1,2 +1,5 @@
 dist/
 node_modules/
+App_Data/
+uploads/
+*.seed.json
